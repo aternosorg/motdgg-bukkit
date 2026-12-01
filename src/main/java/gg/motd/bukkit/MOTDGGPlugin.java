@@ -2,7 +2,9 @@ package gg.motd.bukkit;
 
 import gg.motd.api.APIClient;
 import gg.motd.api.MOTD;
+import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.platform.bukkit.BukkitAudiences;
+import org.bukkit.command.CommandSender;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.util.CachedServerIcon;
 import org.jetbrains.annotations.NotNull;
@@ -51,5 +53,18 @@ public class MOTDGGPlugin extends JavaPlugin {
             throw new IllegalStateException("Tried to access Adventure when the plugin was disabled!");
         }
         return this.adventure;
+    }
+
+    /**
+     * Get an audience for a command sender. Uses the sender directly if the server natively supports adventure.
+     * @param sender command sender
+     * @return audience
+     */
+    public @NotNull Audience audience(@NotNull CommandSender sender) {
+        if (sender instanceof Audience) {
+            return (Audience) sender;
+        }
+
+        return this.adventure().sender(sender);
     }
 }

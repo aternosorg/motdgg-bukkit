@@ -33,7 +33,7 @@ public class MOTDCommand implements CommandExecutor, TabExecutor {
     @Override
     public boolean onCommand(CommandSender sender, @NotNull Command command, @NotNull String alias, String[] args) {
         if (!sender.hasPermission("motdgg")) {
-            plugin.adventure().sender(sender).sendMessage(Component
+            plugin.audience(sender).sendMessage(Component
                     .text("You don't have the permissions required to execute this command.")
                     .color(NamedTextColor.RED)
             );

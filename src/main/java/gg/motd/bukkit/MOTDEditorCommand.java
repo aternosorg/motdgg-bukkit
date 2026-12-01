@@ -48,7 +48,7 @@ public class MOTDEditorCommand implements CommandExecutor {
             parent.plugin.motd = response.getMotd();
             success = response.isSuccess();
         } catch (IOException e) {
-            parent.plugin.adventure().sender(sender).sendMessage(Component
+            parent.plugin.audience(sender).sendMessage(Component
                     .text("Failed to save the MOTD to the motd.gg API. Check your log for details.")
                     .color(NamedTextColor.RED)
             );
@@ -57,7 +57,7 @@ public class MOTDEditorCommand implements CommandExecutor {
         }
 
         if (!success || parent.plugin.motd == null) {
-            parent.plugin.adventure().sender(sender).sendMessage(Component
+            parent.plugin.audience(sender).sendMessage(Component
                     .text("Failed to save the MOTD to the motd.gg API.")
                     .color(NamedTextColor.RED)
             );
@@ -72,7 +72,7 @@ public class MOTDEditorCommand implements CommandExecutor {
                         .color(NamedTextColor.AQUA)
                         .clickEvent(ClickEvent.openUrl(parent.plugin.motd.getSessionUrL()))
         );
-        parent.plugin.adventure().sender(sender).sendMessage(message);
+        parent.plugin.audience(sender).sendMessage(message);
         return true;
     }
 }
