@@ -1,1 +1,2 @@
-- Fix dependency error
+- Fix error when applying an unknown MOTD
+- Fix command responses on new paper versions
