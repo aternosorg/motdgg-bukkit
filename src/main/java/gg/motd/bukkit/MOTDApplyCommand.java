@@ -1,5 +1,6 @@
 package gg.motd.bukkit;
 
+import gg.motd.api.MOTD;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -34,6 +35,14 @@ public class MOTDApplyCommand implements CommandExecutor {
         String id;
         String session = null;
         if (args.length == 0) {
+            if (parent.plugin.motd == null || parent.plugin.motd.getId() == null) {
+                parent.plugin.audience(sender).sendMessage(Component
+                        .text("No MOTD id specified. Use /motdgg apply <url|id>")
+                        .color(NamedTextColor.RED)
+                );
+                return true;
+            }
+
             id = parent.plugin.motd.getId();
             session = parent.plugin.motd.getSession();
         }
@@ -60,10 +69,9 @@ public class MOTDApplyCommand implements CommandExecutor {
                 )
         );
 
+        MOTD motd;
         try {
-            // set live MOTD
-            parent.plugin.motd = parent.getPlugin().getClient().getMotd(id);
-            parent.plugin.motd.setSession(session);
+            motd = parent.getPlugin().getClient().getMotd(id);
         } catch (IOException e) {
             parent.plugin.audience(sender).sendMessage(Component
                     .text("Failed to fetch the MOTD from the motd.gg API. Check your log for details.")
@@ -72,6 +80,18 @@ public class MOTDApplyCommand implements CommandExecutor {
             parent.plugin.getLogger().log(Level.SEVERE, "Failed to fetch the MOTD from the motd.gg API: ", e);
             return true;
         }
+
+        if (motd == null) {
+            parent.plugin.audience(sender).sendMessage(Component
+                    .text("MOTD " + id + " not found.")
+                    .color(NamedTextColor.RED)
+            );
+            return true;
+        }
+
+        // set live MOTD
+        motd.setSession(session);
+        parent.plugin.motd = motd;
 
         boolean success = true;
         // write MOTD to server.properties
